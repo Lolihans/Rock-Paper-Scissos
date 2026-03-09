@@ -16,7 +16,7 @@ function getUserChoice() {
     } else if (userInput === "3") {
         userChoice = "scissors";
     } else {
-        console.log("Invalid input. Please enter 1, 2, or 3.");
+        alert("Invalid input. Please enter 1, 2, or 3.");
         getUserChoice();
     }
     return userChoice;
@@ -36,8 +36,8 @@ function getComputerChoice() {
 }
 
 function announceChoices(userChoice, computerChoice) {
-    console.log("User choice: " + userChoice);
-    console.log("Computer choice: " + computerChoice);
+    alert("User choice: " + userChoice);
+    alert("Computer choice: " + computerChoice);
 }
 
 function determineWinner(userChoice, computerChoice) {
@@ -49,19 +49,31 @@ function determineWinner(userChoice, computerChoice) {
         (userChoice === "scissors" && computerChoice === "paper")
     ) {
         userScore++;
-        console.log("User wins! User score: " + userScore + " Computer score: " + computerScore);
+        alert("User wins! User score: " + userScore + " Computer score: " + computerScore);
         return "user wins";
     } else {
         computerScore++;
-        console.log("Computer wins! User score: " + userScore + " Computer score: " + computerScore);
+        alert("Computer wins! User score: " + userScore + " Computer score: " + computerScore);
         return "user loses";
     }
 }
 
 function playGame() {
+    resetScore();
     while (userScore < 5 && computerScore < 5) {
         let userChoice = getUserChoice();
         let computerChoice = getComputerChoice();
+        announceChoices(userChoice, computerChoice);
+        determineWinner(userChoice, computerChoice);
+    }
+    if (userScore === 5) {
+        alert("Congratulations! You won the game!");
+    } else {
+        alert("Sorry! The computer won the game!");
+    }
+}
+
+playGame();
 /*
 
 compare user input and random number to determine winner
