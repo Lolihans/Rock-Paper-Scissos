@@ -1,4 +1,10 @@
-console.log("Hello World!");
+let userScore;
+let computerScore;
+
+function resetScore() {
+    userScore = 0;
+    computerScore = 0;
+}
 
 function getUserChoice() {
     let userInput = prompt("Please enter your choice: 1=rock, 2=paper, or 3=scissors.");
@@ -28,6 +34,19 @@ function getComputerChoice() {
     }
     return computerChoice;
 }
+
+function determineWinner(userChoice, computerChoice) {
+    if (userChoice === computerChoice) {
+        return "tie";
+    } else if (
+        (userChoice === "rock" && computerChoice === "scissors") ||
+        (userChoice === "paper" && computerChoice === "rock") ||
+        (userChoice === "scissors" && computerChoice === "paper")
+    ) {
+        return "user wins";
+    } else {
+        return "user loses";
+    }
 /*
 
 compare user input and random number to determine winner
