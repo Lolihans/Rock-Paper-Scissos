@@ -1,16 +1,34 @@
 console.log("Hello World!");
 
-/*request input
-convert input to number
-if input is 1, print rock
-if input is 2, print paper
-if input is 3, print scissors
-else print invalid input
+function getUserChoice() {
+    let userInput = prompt("Please enter your choice: 1=rock, 2=paper, or 3=scissors.");
+    let userChoice;
+    if (userInput === "1") {
+        userChoice = "rock";
+    } else if (userInput === "2") {
+        userChoice = "paper";
+    } else if (userInput === "3") {
+        userChoice = "scissors";
+    } else {
+        console.log("Invalid input. Please enter 1, 2, or 3.");
+        getUserChoice();
+    }
+    return userChoice;
+}
 
-generate random number between 1 and 3
-if random number is 1, print rock
-if random number is 2, print paper
-if random number is 3, print scissors
+function getComputerChoice() {
+    let randomNumber = Math.floor(Math.random() * 3) + 1;
+    let computerChoice;
+    if (randomNumber === 1) {
+        computerChoice = "rock";
+    } else if (randomNumber === 2) {
+        computerChoice = "paper";
+    } else if (randomNumber === 3) {
+        computerChoice = "scissors";
+    }
+    return computerChoice;
+}
+/*
 
 compare user input and random number to determine winner
 if input and number are the same, print tie
