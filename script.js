@@ -35,6 +35,11 @@ function getComputerChoice() {
     return computerChoice;
 }
 
+function announceChoices(userChoice, computerChoice) {
+    console.log("User choice: " + userChoice);
+    console.log("Computer choice: " + computerChoice);
+}
+
 function determineWinner(userChoice, computerChoice) {
     if (userChoice === computerChoice) {
         return "tie";
@@ -43,10 +48,20 @@ function determineWinner(userChoice, computerChoice) {
         (userChoice === "paper" && computerChoice === "rock") ||
         (userChoice === "scissors" && computerChoice === "paper")
     ) {
+        userScore++;
+        console.log("User wins! User score: " + userScore + " Computer score: " + computerScore);
         return "user wins";
     } else {
+        computerScore++;
+        console.log("Computer wins! User score: " + userScore + " Computer score: " + computerScore);
         return "user loses";
     }
+}
+
+function playGame() {
+    while (userScore < 5 && computerScore < 5) {
+        let userChoice = getUserChoice();
+        let computerChoice = getComputerChoice();
 /*
 
 compare user input and random number to determine winner
