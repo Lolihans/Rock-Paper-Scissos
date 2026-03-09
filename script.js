@@ -7,8 +7,9 @@ function resetScore() {
 }
 
 function getUserChoice() {
-    let userInput = prompt("Please enter your choice: 1=rock, 2=paper, or 3=scissors.");
     let userChoice;
+    let userInput;
+    userInput = prompt("Please enter your choice: 1=rock, 2=paper, or 3=scissors.");
     if (userInput === "1") {
         userChoice = "rock";
     } else if (userInput === "2") {
@@ -17,7 +18,7 @@ function getUserChoice() {
         userChoice = "scissors";
     } else {
         alert("Invalid input. Please enter 1, 2, or 3.");
-        getUserChoice();
+        return getUserChoice();
     }
     return userChoice;
 }
