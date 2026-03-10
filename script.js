@@ -43,6 +43,7 @@ function announceChoices(userChoice, computerChoice) {
 
 function determineWinner(userChoice, computerChoice) {
     if (userChoice === computerChoice) {
+        alert("It's a tie! User score: " + userScore + " Computer score: " + computerScore);
         return "tie";
     } else if (
         (userChoice === "rock" && computerChoice === "scissors") ||
@@ -74,18 +75,17 @@ function playGame() {
     }
 }
 
-playGame();
+function gameLoop() {
+    let playAgain = true;
+    while (playAgain) {
+        playGame();
+        playAgain = confirm("Do you want to play again?");
+    }
+    alert("Thanks for playing! Goodbye!");
+}
+
+gameLoop();
+
 /*
-
-compare user input and random number to determine winner
-if input and number are the same, print tie
-if user wins, print user wins
-if user loses, print user loses
-
-is user wins, add 1 to user score
-if user loses, add 1 to computer score
-
-print user score and computer score
-
 let game continue until 5 wins or user exits
 */
